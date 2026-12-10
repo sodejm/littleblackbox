@@ -1,0 +1,226 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "file:docs/littleblackbox.1.gz",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "935da626d636851bf880fc708af64e56e70d83ec96ddfc0c061dee9f508b0655"
+        }
+      ],
+      "name": "docs/littleblackbox.1.gz",
+      "type": "file"
+    },
+    {
+      "bom-ref": "file:src/configure",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b758604ece4ce32f30d92016bba39ea170ea706e4650b5ab32f7ddb2da9d807f"
+        }
+      ],
+      "name": "src/configure",
+      "type": "file"
+    },
+    {
+      "bom-ref": "file:src/lbb.db",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "030cba05ee95f2527043fdfea8708e00517568949dded41b1f2e73f8625f0845"
+        }
+      ],
+      "name": "src/lbb.db",
+      "type": "file"
+    },
+    {
+      "bom-ref": "library:dl",
+      "description": "Linked when configure does not identify BSD",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/configure.ac"
+          },
+          {
+            "location": "src/Makefile.in"
+          }
+        ]
+      },
+      "name": "Dynamic linking library",
+      "properties": [
+        {
+          "name": "littleblackbox:linker:name",
+          "value": "dl"
+        }
+      ],
+      "type": "library"
+    },
+    {
+      "bom-ref": "library:libpcap",
+      "description": "Packet capture library",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/configure.ac"
+          },
+          {
+            "location": "src/Makefile.in"
+          }
+        ]
+      },
+      "name": "libpcap",
+      "properties": [
+        {
+          "name": "littleblackbox:linker:name",
+          "value": "pcap"
+        }
+      ],
+      "type": "library"
+    },
+    {
+      "bom-ref": "library:openssl",
+      "description": "TLS and cryptography",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/configure.ac"
+          },
+          {
+            "location": "src/Makefile.in"
+          }
+        ]
+      },
+      "name": "OpenSSL",
+      "properties": [
+        {
+          "name": "littleblackbox:linker:name",
+          "value": "ssl"
+        },
+        {
+          "name": "littleblackbox:linker:name",
+          "value": "crypto"
+        }
+      ],
+      "type": "library"
+    },
+    {
+      "bom-ref": "library:pthread",
+      "description": "Platform threads library",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/configure.ac"
+          },
+          {
+            "location": "src/Makefile.in"
+          }
+        ]
+      },
+      "name": "POSIX threads library",
+      "properties": [
+        {
+          "name": "littleblackbox:linker:name",
+          "value": "pthread"
+        }
+      ],
+      "type": "library"
+    },
+    {
+      "bom-ref": "library:rt",
+      "description": "Platform realtime library",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/configure.ac"
+          },
+          {
+            "location": "src/Makefile.in"
+          }
+        ]
+      },
+      "name": "POSIX realtime library",
+      "properties": [
+        {
+          "name": "littleblackbox:linker:name",
+          "value": "rt"
+        }
+      ],
+      "type": "library"
+    },
+    {
+      "bom-ref": "library:sqlite",
+      "description": "SQLite 3 API",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/configure.ac"
+          },
+          {
+            "location": "src/Makefile.in"
+          }
+        ]
+      },
+      "name": "SQLite",
+      "properties": [
+        {
+          "name": "littleblackbox:linker:name",
+          "value": "sqlite3"
+        }
+      ],
+      "type": "library"
+    },
+    {
+      "bom-ref": "tool:autoconf",
+      "description": "Generated the checked-in configure script",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/configure"
+          }
+        ]
+      },
+      "name": "GNU Autoconf",
+      "type": "application",
+      "version": "2.69"
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "application:littleblackbox"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "library:dl",
+        "library:libpcap",
+        "library:openssl",
+        "library:pthread",
+        "library:rt",
+        "library:sqlite"
+      ],
+      "ref": "application:littleblackbox"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "application:littleblackbox",
+      "name": "LittleBlackBox",
+      "type": "application",
+      "version": "0.1.4"
+    },
+    "properties": [
+      {
+        "name": "littleblackbox:sbom:reviewed-inputs-sha256",
+        "value": "5f21ea7546f94930207f2386cc58e92252ab1e668bda69196743f5908ff7cdbd"
+      }
+    ]
+  },
+  "specVersion": "1.6",
+  "version": 1
+}
