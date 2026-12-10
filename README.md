@@ -12,6 +12,30 @@ LittleBlackBox requires the OpenSSL, libpcap, and sqlite3 libraries:
     $ sudo apt-get install libssl-dev libpcap-dev libsqlite3-dev
 
 
+Software bill of materials
+==========================
+
+[`sbom.cdx.json`](sbom.cdx.json) records the declared C libraries, the GNU
+Autoconf version that generated `src/configure`, and SHA-256 hashes for the
+configure script, bundled SQLite database, and manual page. The linker lets the
+build environment select library versions. The SBOM therefore marks coverage as
+incomplete for resolved library versions, transitive dependencies, and built
+binaries. The database appears as a file hash.
+
+The freshness check uses Python 3 and Git and runs without configuring,
+building, or running LittleBlackBox:
+
+    python3 scripts/sbom.py --check
+    python3 -m unittest discover -s scripts -p test_sbom.py
+
+When a tracked input changes, review its effect on the inventory, update its
+SHA-256 entry in `scripts/sbom-inputs.json` (or add or remove the entry), and
+update the library inventory in `scripts/sbom.py` if the declared libraries have
+changed. Stage new inputs with Git before regenerating:
+
+    python3 scripts/sbom.py
+
+
 Installation
 ============
 
